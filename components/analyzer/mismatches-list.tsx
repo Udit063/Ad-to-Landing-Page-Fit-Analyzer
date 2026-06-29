@@ -6,7 +6,7 @@ import type { Mismatch } from "@/types";
 
 export function MismatchesList({ mismatches }: { mismatches: Mismatch[] }) {
   return (
-    <Card className="rounded-3xl">
+    <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base text-rose-600 dark:text-rose-400">
           <AlertTriangle className="size-5" />
@@ -25,7 +25,7 @@ export function MismatchesList({ mismatches }: { mismatches: Mismatch[] }) {
           mismatches.map((m, i) => (
             <div
               key={i}
-              className="rounded-2xl border border-rose-500/20 bg-rose-500/5 p-3"
+              className="rounded-lg border border-rose-500/20 bg-rose-500/5 p-3"
             >
               <div className="mb-2 flex flex-wrap items-center gap-2">
                 <span className="rounded bg-rose-500/15 px-2 py-0.5 text-xs font-medium text-rose-600 dark:text-rose-400">

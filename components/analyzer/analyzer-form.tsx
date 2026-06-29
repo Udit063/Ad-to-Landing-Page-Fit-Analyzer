@@ -49,7 +49,7 @@ export function AnalyzerForm() {
 
   return (
     <div className="space-y-6">
-      <Card className="rounded-3xl">
+      <Card>
         <CardContent className="pt-6">
           <form onSubmit={onSubmit} className="space-y-5">
             <div className="space-y-2">

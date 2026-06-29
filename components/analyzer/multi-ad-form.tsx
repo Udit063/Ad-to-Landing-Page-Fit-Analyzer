@@ -71,12 +71,12 @@ export function MultiAdForm() {
 
   return (
     <div className="space-y-6">
-      <Card className="rounded-3xl">
+      <Card>
         <CardContent className="pt-6">
           <form onSubmit={onSubmit} className="space-y-5">
             <div className="space-y-4">
               {ads.map((ad, i) => (
-                <div key={i} className="rounded-2xl border p-4">
+                <div key={i} className="rounded-lg border bg-muted/20 p-4">
                   <div className="mb-2 flex items-center justify-between">
                     <Label>Ad {i + 1}</Label>
                     {ads.length > MIN_ADS && (

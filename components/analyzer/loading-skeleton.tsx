@@ -4,7 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 export function ResultsSkeleton() {
   return (
     <div className="space-y-4">
-      <Card className="rounded-3xl">
+      <Card>
         <CardHeader>
           <Skeleton className="h-5 w-32" />
         </CardHeader>
@@ -20,7 +20,7 @@ export function ResultsSkeleton() {
       </Card>
       <div className="grid gap-4 md:grid-cols-2">
         {[0, 1].map((i) => (
-          <Card key={i} className="rounded-3xl">
+          <Card key={i}>
             <CardHeader>
               <Skeleton className="h-5 w-28" />
             </CardHeader>

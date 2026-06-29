@@ -13,7 +13,7 @@ export function RecommendationsList({
   const sorted = sortRecommendations(recommendations);
 
   return (
-    <Card className="rounded-3xl">
+    <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <ListChecks className="size-5 text-primary" />

@@ -15,7 +15,7 @@ export function ClusterResults({ result }: { result: ClusterActionResult }) {
       </p>
 
       {clusters.map((cluster, i) => (
-        <Card key={i} className="rounded-3xl">
+        <Card key={i}>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
               <Layers className="size-5 text-primary" />

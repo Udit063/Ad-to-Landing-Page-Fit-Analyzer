@@ -9,12 +9,12 @@ import { MultiAdForm } from "./multi-ad-form";
 export function AnalyzerTabs() {
   return (
     <Tabs defaultValue="analyze" className="w-full">
-      <TabsList className="mx-auto grid h-11 w-full max-w-md grid-cols-2 rounded-full p-1">
-        <TabsTrigger value="analyze" className="rounded-full">
+      <TabsList className="mx-auto grid w-full max-w-md grid-cols-2">
+        <TabsTrigger value="analyze">
           <Target className="mr-1.5 size-4" />
           Analyze Fit
         </TabsTrigger>
-        <TabsTrigger value="cluster" className="rounded-full">
+        <TabsTrigger value="cluster">
           <Layers className="mr-1.5 size-4" />
           Cluster Ads
         </TabsTrigger>

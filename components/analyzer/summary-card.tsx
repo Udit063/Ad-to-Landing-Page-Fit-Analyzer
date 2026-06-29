@@ -18,7 +18,7 @@ export function SummaryCard({
   source: PageSource;
 }) {
   return (
-    <Card className="overflow-hidden rounded-3xl">
+    <Card className="overflow-hidden">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-lg">
           <Sparkles className="size-5 text-primary" />

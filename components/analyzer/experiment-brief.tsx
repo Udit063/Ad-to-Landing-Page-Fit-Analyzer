@@ -43,7 +43,7 @@ export function ExperimentBriefCard({
   }
 
   return (
-    <Card className="rounded-3xl">
+    <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <FlaskConical className="size-5 text-primary" />

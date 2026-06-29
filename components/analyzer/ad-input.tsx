@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { ImagePlus, Type, X } from "lucide-react";
+import { ImagePlus, Type, Upload, X } from "lucide-react";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
@@ -13,6 +13,12 @@ export interface AdInputValue {
   mode: "text" | "image";
   text: string;
   file: File | null;
+}
+
+function formatFileSize(bytes: number) {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
 export function AdInput({
@@ -28,6 +34,8 @@ export function AdInput({
   textPlaceholder?: string;
   rows?: number;
 }) {
+  const replaceInputRef = React.useRef<HTMLInputElement>(null);
+
   const previewUrl = React.useMemo(
     () => (value.file ? URL.createObjectURL(value.file) : null),
     [value.file]
@@ -39,6 +47,10 @@ export function AdInput({
     };
   }, [previewUrl]);
 
+  function onFileSelected(file: File | null) {
+    onChange({ ...value, file, mode: "image" });
+  }
+
   return (
     <Tabs
       value={value.mode}
@@ -46,12 +58,12 @@ export function AdInput({
         onChange({ ...value, mode: mode as "text" | "image" })
       }
     >
-      <TabsList className="grid w-full grid-cols-2 rounded-full p-1">
-        <TabsTrigger value="text" className="rounded-full">
+      <TabsList className="grid w-full grid-cols-2">
+        <TabsTrigger value="text">
           <Type className="mr-1.5 size-4" />
           Paste copy
         </TabsTrigger>
-        <TabsTrigger value="image" className="rounded-full">
+        <TabsTrigger value="image">
           <ImagePlus className="mr-1.5 size-4" />
           Upload image
         </TabsTrigger>
@@ -64,50 +76,92 @@ export function AdInput({
           onChange={(e) => onChange({ ...value, text: e.target.value })}
           placeholder={textPlaceholder}
           rows={rows}
-          className="resize-y rounded-2xl"
+          className="resize-y"
         />
       </TabsContent>
 
       <TabsContent value="image" className="mt-3">
-        {previewUrl ? (
-          <div className="relative overflow-hidden rounded-2xl border">
-            <Image
-              src={previewUrl}
-              alt="Ad screenshot preview"
-              width={800}
-              height={600}
-              unoptimized
-              className="max-h-64 w-full bg-muted/30 object-contain"
+        {previewUrl && value.file ? (
+          <div className="overflow-hidden rounded-lg border border-border/80 bg-card shadow-sm">
+            <div className="flex items-center gap-3 border-b border-border/60 bg-muted/25 px-3 py-2.5 sm:px-4">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary/15 text-primary">
+                <ImagePlus className="size-4" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-medium text-foreground">
+                  {value.file.name}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {formatFileSize(value.file.size)} · Ad screenshot
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-1.5">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  className="h-8"
+                  onClick={() => replaceInputRef.current?.click()}
+                >
+                  <Upload className="size-3.5" />
+                  Replace
+                </Button>
+                <Button
+                  type="button"
+                  size="icon"
+                  variant="ghost"
+                  className="size-8 text-muted-foreground hover:text-destructive"
+                  onClick={() => onChange({ ...value, file: null })}
+                  aria-label="Remove image"
+                >
+                  <X className="size-4" />
+                </Button>
+              </div>
+            </div>
+
+            <div className="image-preview-canvas flex min-h-48 items-center justify-center p-4 sm:min-h-56 sm:p-6">
+              <Image
+                src={previewUrl}
+                alt="Ad screenshot preview"
+                width={1200}
+                height={900}
+                unoptimized
+                className="max-h-72 w-auto max-w-full rounded-md border border-black/5 object-contain shadow-md"
+              />
+            </div>
+
+            <input
+              ref={replaceInputRef}
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              className="sr-only"
+              onChange={(e) => onFileSelected(e.target.files?.[0] ?? null)}
             />
-            <Button
-              type="button"
-              size="icon"
-              variant="secondary"
-              className="absolute right-2 top-2 size-7 rounded-full"
-              onClick={() => onChange({ ...value, file: null })}
-              aria-label="Remove image"
-            >
-              <X className="size-4" />
-            </Button>
           </div>
         ) : (
           <label
             htmlFor={`${idPrefix}-image`}
             className={cn(
-              "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed p-8 text-center text-sm text-muted-foreground transition-colors hover:bg-muted/40"
+              "group flex cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-border/80 bg-muted/20 px-6 py-10 text-center transition-colors hover:border-primary/40 hover:bg-primary/5"
             )}
           >
-            <ImagePlus className="size-6" />
-            <span>Click to upload an ad screenshot</span>
-            <span className="text-xs">PNG, JPG, or WebP up to 8MB</span>
+            <span className="flex size-11 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary/15">
+              <ImagePlus className="size-5" />
+            </span>
+            <div className="space-y-1">
+              <span className="block text-sm font-medium text-foreground">
+                Click to upload an ad screenshot
+              </span>
+              <span className="block text-xs text-muted-foreground">
+                PNG, JPG, or WebP up to 8MB
+              </span>
+            </div>
             <input
               id={`${idPrefix}-image`}
               type="file"
               accept="image/png,image/jpeg,image/webp"
               className="sr-only"
-              onChange={(e) =>
-                onChange({ ...value, file: e.target.files?.[0] ?? null })
-              }
+              onChange={(e) => onFileSelected(e.target.files?.[0] ?? null)}
             />
           </label>
         )}
